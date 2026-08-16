@@ -1,7 +1,11 @@
 // Package rank puts rows in order for the boards this ledger prints.
 //
 // Every board here is read worst first, and the way that is built is: sort the
-// rows mildest first with one comparator, then turn the run around.
+// rows mildest first with one comparator, then turn the run around. Turning a run
+// around in place walks only the first half of it and swaps each place with its
+// partner from the other end: walking the whole run would swap every pair twice
+// and hand back the order it started with. The middle place of an odd run has
+// itself for a partner and is left alone.
 package rank
 
 import (
@@ -9,8 +13,11 @@ import (
 )
 
 // Reverse turns a run of rows around in place.
+//
+// Only the first half is walked: a place and its partner are swapped once, so a
+// run of five comes back as places 5 4 3 2 1 rather than back as it started.
 func Reverse[T any](rows []T) {
-	for i := 0; i < len(rows); i++ {
+	for i := 0; i < len(rows)/2; i++ {
 		j := len(rows) - 1 - i
 		rows[i], rows[j] = rows[j], rows[i]
 	}
