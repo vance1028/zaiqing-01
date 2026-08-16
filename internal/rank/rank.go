@@ -8,9 +8,11 @@ import (
 	"sort"
 )
 
-// Reverse turns a run of rows around in place.
+// Reverse turns a run of rows around in place. Only the first half of the run
+// is walked, so each pair swaps once; walking the whole run would swap every
+// pair twice and hand the run back in the order it started.
 func Reverse[T any](rows []T) {
-	for i := 0; i < len(rows); i++ {
+	for i := 0; i < len(rows)/2; i++ {
 		j := len(rows) - 1 - i
 		rows[i], rows[j] = rows[j], rows[i]
 	}
